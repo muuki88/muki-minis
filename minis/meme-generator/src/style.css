@@ -1,0 +1,71 @@
+* {
+	box-sizing: border-box;
+}
+html,
+body {
+	height: 100%;
+	margin: 0;
+}
+body {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 12px;
+	background: #1b1b1f;
+	font:
+		600 17px/1 system-ui,
+		sans-serif;
+}
+main {
+	flex: 1;
+	min-height: 0;
+	container-type: size;
+	display: grid;
+	place-items: center;
+}
+canvas {
+	width: min(100cqw, 100cqh);
+	aspect-ratio: 1;
+	border-radius: 6px;
+}
+footer {
+	display: flex;
+	gap: 8px;
+	width: 100%;
+	max-width: 480px;
+	margin: 0 auto;
+}
+button {
+	min-height: 48px;
+	padding: 0 20px;
+	border: 0;
+	border-radius: 6px;
+	background: #37373f;
+	color: #fff;
+	font: inherit;
+	cursor: pointer;
+}
+#next {
+	flex: 1;
+	background: #ffd23f;
+	color: #1b1b1f;
+}
+button:hover {
+	filter: brightness(1.1);
+}
+button:active {
+	transform: translateY(1px);
+}
+button:focus-visible {
+	outline: 3px solid #fff;
+	outline-offset: 2px;
+}
+/* The canvas shows it; this is for screen readers. */
+#caption {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+}

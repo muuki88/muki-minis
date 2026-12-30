@@ -1,0 +1,31 @@
+{
+	"name": "muki-minis",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"engines": {
+		"node": ">=24"
+	},
+	"scripts": {
+		"dev": "node scripts/dev.ts",
+		"new": "node scripts/new.ts",
+		"build": "node scripts/build.ts",
+		"cover": "node scripts/cover.ts",
+		"publish:minis": "node --env-file-if-exists=.env scripts/publish.ts",
+		"check": "tsc --noEmit",
+		"lint": "prettier --check .",
+		"format": "prettier --write .",
+		"test": "node --test \"test/unit/*.test.ts\" \"minis/*/src/*.test.ts\"",
+		"test:smoke": "node --test test/smoke.test.ts"
+	},
+	"devDependencies": {
+		"@atcute/cbor": "^2.3.9",
+		"@atcute/cid": "^2.5.0",
+		"@types/node": "^26.6.12",
+		"mime-detect": "^1.3.0",
+		"playwright": "^1.66.1",
+		"prettier": "^3.10.3",
+		"typescript": "^7.1.2",
+		"vite": "^8.4.6"
+	}
+}
