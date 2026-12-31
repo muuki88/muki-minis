@@ -25,9 +25,13 @@ export type View = {
 	puffs: Puff[];
 	title: boolean;
 	paused: boolean;
+	/** Whether the player steers with a finger. */
+	touch: boolean;
 };
 
 const HUD_HEIGHT = 24;
+/** The Ground takes what the HUD and the sky leave of the canvas. */
+const GROUND = { top: HUD_HEIGHT + FIELD.height, height: 18 };
 
 const MISTS = [
 	[MOCHA.rosewater, MOCHA.pink, MOCHA.mauve],
@@ -36,11 +40,11 @@ const MISTS = [
 	[MOCHA.lavender, MOCHA.mauve, MOCHA.pink]
 ];
 const LETTERS = [MOCHA.pink, MOCHA.peach, MOCHA.yellow, MOCHA.green, MOCHA.sky, MOCHA.mauve];
-const POWER: Record<PowerKind, { color: string; sign: string }> = {
-	wide: { color: MOCHA.green, sign: 'W' },
-	multi: { color: MOCHA.peach, sign: '3' },
-	slow: { color: MOCHA.sapphire, sign: 'S' },
-	life: { color: MOCHA.pink, sign: '+' }
+const POWER: Record<PowerKind, { color: string; sign: string; hint: string }> = {
+	wide: { color: MOCHA.green, sign: 'W', hint: 'WIDER CLOUD' },
+	multi: { color: MOCHA.peach, sign: '3', hint: 'MORE SUNS' },
+	slow: { color: MOCHA.sapphire, sign: 'S', hint: 'SLOWER SUN' },
+	life: { color: MOCHA.pink, sign: '+', hint: 'EXTRA LIFE' }
 };
 
 export const mistColor = (levelIndex: number, row: number) => {
@@ -67,6 +71,7 @@ export function draw(ctx: Ctx, game: Game, view: View) {
 	for (const { x, y } of game.suns) drawSun(ctx, x, y);
 	drawMessage(ctx, game, view);
 	ctx.restore();
+	drawGround(ctx, game, view);
 }
 
 function rect(ctx: Ctx, color: string, x: number, y: number, width: number, height: number) {
@@ -95,6 +100,32 @@ function drawHud(ctx: Ctx, game: Game, view: View) {
 		rect(ctx, MOCHA.yellow, 105 + life * 8, 6, 5, 3);
 	}
 	write(ctx, `L${game.loop * LEVELS.length + game.levelIndex + 1}`, 105, 14, MOCHA.subtext);
+}
+
+/** Room for a finger below the Cloud, with a hint at what to do. */
+function drawGround(ctx: Ctx, { phase, powerUp }: Game, { time, touch }: View) {
+	const { top, height } = GROUND;
+	rect(ctx, MOCHA.crust, 0, top, FIELD.width, height);
+	rect(ctx, MOCHA.surface, 0, top, FIELD.width, 1);
+	if (phase === 'over') return;
+
+	const waiting = phase === 'ready';
+	const middle = top + height / 2;
+	const sway = waiting ? Math.round(Math.sin(time * 4)) : 0;
+	for (let i = 0; i < 5; i++) {
+		const color = waiting ? MOCHA.yellow : MOCHA.overlay;
+		rect(ctx, color, 8 + i - sway, middle - i, 1, 2 * i + 1);
+		rect(ctx, color, FIELD.width - 9 - i + sway, middle - i, 1, 2 * i + 1);
+	}
+	if (powerUp) {
+		const { hint, color } = POWER[powerUp.kind];
+		const left = Math.round((FIELD.width - textWidth(hint) - 16) / 2);
+		drawPowerUp(ctx, { kind: powerUp.kind, x: left + 5, y: middle - 1 }, 0);
+		write(ctx, hint, left + 16, middle - 2, color);
+	} else if (waiting) {
+		const hint = touch ? 'DRAG HERE TO MOVE' : 'MOUSE OR ARROW KEYS';
+		write(ctx, hint, Math.round((FIELD.width - textWidth(hint)) / 2), middle - 2, MOCHA.subtext);
+	}
 }
 
 const STARS = Array.from({ length: 34 }, (_, i) => ({
@@ -222,8 +253,8 @@ function drawPowerUp(ctx: Ctx, { kind, x, y }: NonNullable<Game['powerUp']>, tim
 function drawTitle(ctx: Ctx) {
 	const cell = 5;
 	for (const [text, y] of [
-		['SKY', 98],
-		['BRICKS', 130]
+		['SKY', 88],
+		['BRICKS', 120]
 	] as const) {
 		const left = Math.round((FIELD.width - textWidth(text, cell)) / 2);
 		eachPixel(text, (dx, dy, letter) => {
@@ -249,6 +280,6 @@ function drawMessage(ctx: Ctx, game: Game, { paused, title, time }: View) {
 		writeCentred(ctx, `+${clearBonus(game)}`, 138, MOCHA.text);
 	} else if (game.phase === 'ready') {
 		if (!title) writeCentred(ctx, LEVELS[game.levelIndex]!.name.toUpperCase(), 128, MOCHA.yellow);
-		if (blink) writeCentred(ctx, 'TAP OR PRESS SPACE', title ? 174 : 144, MOCHA.text);
+		if (blink) writeCentred(ctx, 'TAP OR PRESS SPACE', title ? 158 : 144, MOCHA.text);
 	}
 }

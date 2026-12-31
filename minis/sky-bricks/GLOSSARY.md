@@ -11,6 +11,10 @@ atmosphere one level at a time.
 The small cloud the player steers along the bottom of the sky.
 _Avoid_: Paddle, bat, ship
 
+**Ground**:
+The strip below the sky where a finger rests, and where hints are shown.
+_Avoid_: Footer, controls
+
 **Sun**:
 The ball that the Cloud keeps in the air. Several can be in play at once.
 _Avoid_: Ball, projectile

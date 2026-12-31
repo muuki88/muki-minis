@@ -1,13 +1,13 @@
 import { COLUMNS, LEVELS, bricksOf, isBreakable, type PlacedBrick } from './levels.ts';
 
 /** The sky the game is played in, in pixels of its own. */
-export const FIELD = { width: 240, height: 216 };
-export const CLOUD_Y = 199;
+export const FIELD = { width: 240, height: 198 };
+export const CLOUD_Y = 182;
 export const CLOUD_HEIGHT = 7;
 const SUN_RADIUS = 3;
 const MAX_LIVES = 5;
 
-const BRICK = { width: FIELD.width / COLUMNS, height: 10, top: 20 };
+const BRICK = { width: FIELD.width / COLUMNS, height: 10, top: 14 };
 const SPEED = 106; // Pixels a second, before a Level's own speed.
 const CLOUD_SPEED = 270;
 export const EFFECT_SECONDS = 12;

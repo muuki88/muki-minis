@@ -20,6 +20,7 @@ const overPanel = find('#over');
 const fallback = find('#fallback');
 const postField = find<HTMLTextAreaElement>('#text');
 const copyButton = find('#copy');
+const coarse = matchMedia('(pointer: coarse)');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
 let game = newGame();
@@ -191,7 +192,7 @@ function frame(now: number) {
 	last = now;
 	if (!paused) advance(seconds);
 	const time = calm.matches ? 0 : now / 1000;
-	draw(ctx, game, { time, best, clear, puffs, title, paused });
+	draw(ctx, game, { time, best, clear, puffs, title, paused, touch: coarse.matches });
 	requestAnimationFrame(frame);
 }
 
