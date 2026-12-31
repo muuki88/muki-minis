@@ -56,6 +56,14 @@ export async function findMinis(wanted: string[] = []): Promise<string[]> {
 	return wanted.length ? all.filter((slug) => wanted.includes(slug)) : all;
 }
 
+/** The minis publish.config.json lists. None listed is none, not all as in `findMinis`. */
+export async function autoPublished(path = join(ROOT, 'publish.config.json')): Promise<string[]> {
+	const slugs: unknown = (await json(path)).autoPublish;
+	if (!Array.isArray(slugs) || !slugs.every((slug) => typeof slug === 'string'))
+		throw new Error('publish.config.json: "autoPublish" must be a list of mini names');
+	return slugs.length ? findMinis(slugs) : [];
+}
+
 const contentType = (file: string) =>
 	(ext_to_mime as Record<string, string | undefined>)[
 		file.toLowerCase().split('.').pop() ?? ''

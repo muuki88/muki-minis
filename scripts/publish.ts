@@ -1,17 +1,21 @@
 // npm run publish:minis [-- <mini>... --dry-run]
-// Publishes what is in dist/. Run `npm run build` first.
+// Publishes the minis named, or else the ones publish.config.json lists, from dist/.
+// Run `npm run build` first.
 import { parseArgs } from 'node:util';
 import { publishMini, signIn } from './lib/atproto.ts';
-import { findMinis, loadBuilt } from './lib/minis.ts';
+import { autoPublished, findMinis, loadBuilt } from './lib/minis.ts';
 
 const { values, positionals } = parseArgs({
 	options: { 'dry-run': { type: 'boolean', default: false } },
 	allowPositionals: true
 });
 // Everything is read and checked before anything is sent.
-const minis = await Promise.all((await findMinis(positionals)).map(loadBuilt));
+const slugs = positionals.length ? await findMinis(positionals) : await autoPublished();
+const minis = await Promise.all(slugs.map(loadBuilt));
 
-if (values['dry-run']) {
+if (!minis.length) {
+	console.log('Nothing to publish: publish.config.json lists no minis.');
+} else if (values['dry-run']) {
 	for (const { slug, rkey, resources } of minis) {
 		console.log(`${slug} (${rkey})`);
 		for (const [path, { bytes, contentType }] of resources)

@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { CODEC_RAW, create, toString } from '@atcute/cid';
 import { publishMini, type Session } from '../../scripts/lib/atproto.ts';
-import { problemsOf, type BuiltMini } from '../../scripts/lib/minis.ts';
+import { autoPublished, problemsOf, type BuiltMini } from '../../scripts/lib/minis.ts';
 import { tid } from '../../scripts/lib/tid.ts';
 
 const file = (text: string, contentType: string) => ({
@@ -103,4 +106,21 @@ test('problems are found before publishing', () => {
 	bad.manifest.sizing = { width: 1.5 };
 	bad.resources.delete('/');
 	assert.equal(problemsOf(bad).length, 5);
+});
+
+test('only listed minis are published automatically', async () => {
+	const dir = await mkdtemp(join(tmpdir(), 'minis-'));
+	const path = join(dir, 'config.json');
+	const listed = async (config: unknown) => {
+		await writeFile(path, JSON.stringify(config));
+		return autoPublished(path);
+	};
+	try {
+		assert.deepEqual(await listed({ autoPublish: [] }), []);
+		assert.deepEqual(await listed({ autoPublish: ['meme-generator'] }), ['meme-generator']);
+		await assert.rejects(listed({ autoPublish: ['no-such-mini'] }), /No mini/);
+		await assert.rejects(listed({}), /must be a list/);
+	} finally {
+		await rm(dir, { recursive: true });
+	}
 });

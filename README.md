@@ -75,18 +75,26 @@ Without a local build, download the `dist` artifact from a green run under
 
 ## Publish from CI (optional)
 
-Needs an account with an app password. A push to `main` then runs the checks and publishes the minis
-that changed. It is off until the GitHub repository has both of these (Settings > Secrets and
-variables > Actions):
+A push to `main` runs the checks and then publishes the minis listed in `publish.config.json`, if they
+changed. The list is empty for now, so nothing is published:
 
-- Variable `ATPROTO_IDENTIFIER`: handle or DID of the account
-- Secret `ATPROTO_APP_PASSWORD`: an app password, never the main one
+```json
+{ "autoPublish": ["meme-generator"] }
+```
+
+Taking a mini off the list stops updates; what is published stays. Listed minis need two repository
+secrets on GitHub (Settings > Secrets and variables > Actions):
+
+- Secret `ATPROTO_IDENTIFIER`: handle or DID of the account
+- Secret `ATPROTO_APP_PASSWORD`: an app password, never the main one. For an account on another server,
+  such as eurosky.social, sign in to bsky.app with it and make one in the settings there
 
 CI writes to the record key in the mini's `publish.json`. For a mini first published by hand, put the
 last part of its address (`apps.atmo.tools/app/<did>/<key>`) there before turning this on, or CI makes
 a second entry.
 
 To do the same from your machine, copy `.env.example` to `.env`, fill it in, then run
-`npm run build && npm run publish:minis`.
+`npm run build && npm run publish:minis`. Name minis to publish them whether listed or not:
+`npm run publish:minis -- my-mini`.
 
 Removing a folder here does not delete a published mini; do that on its page at apps.atmo.tools.
