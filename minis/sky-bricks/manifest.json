@@ -1,0 +1,12 @@
+{
+	"name": "Sky Bricks",
+	"description": "Clear the weather, get the sky back. Bounce the sun off your cloud, break the mist and storms, and climb eight levels from the ground fog to the exosphere. Drag or use the arrow keys, tap to launch.",
+	"categories": ["games"],
+	"background_color": "#11111b",
+	"theme_color": "#89dceb",
+	"icons": [{ "src": "/icon.png", "sizes": "512x512" }],
+	"screenshots": [
+		{ "src": "/cover.jpg", "label": "The first level, a sun resting on a cloud below rows of mist" }
+	],
+	"sizing": { "width": 360, "height": 480, "minWidth": 240, "minHeight": 320 }
+}

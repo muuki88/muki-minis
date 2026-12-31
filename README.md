@@ -2,9 +2,10 @@
 
 Small [web tiles](https://dasl.ing/tiles.html), published to [apps.atmo.tools](https://apps.atmo.tools).
 
-| Mini                                    | What it does                           |
-| --------------------------------------- | -------------------------------------- |
-| [meme-generator](minis/meme-generator/) | A random meme at the press of a button |
+| Mini                                    | What it does                                               |
+| --------------------------------------- | ---------------------------------------------------------- |
+| [meme-generator](minis/meme-generator/) | A random meme at the press of a button                     |
+| [sky-bricks](minis/sky-bricks/)         | A brick breaker that climbs the atmosphere in eight levels |
 
 ## Develop
 

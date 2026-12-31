@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Sky Bricks</title>
+		<link rel="icon" href="/icon.png" />
+		<link rel="stylesheet" href="/src/style.css" />
+	</head>
+	<body>
+		<main>
+			<div id="stage">
+				<canvas width="180" height="240" role="img" aria-label="Sky Bricks"></canvas>
+				<button id="mute" class="tool" type="button" aria-label="Mute" aria-pressed="false">
+					<svg viewBox="0 0 9 9" aria-hidden="true">
+						<path d="M0 3h2v3H0zM2 2h1v5H2zM3 1h1v7H3z" />
+						<path class="on" d="M5 3h1v3H5zM7 2h1v5H7z" />
+						<path class="off" d="M5 3h1v1H5zM6 4h1v1H6zM7 5h1v1H7zM7 3h1v1H7zM5 5h1v1H5z" />
+					</svg>
+				</button>
+				<button id="pause" class="tool" type="button" aria-label="Pause" aria-pressed="false">
+					<svg viewBox="0 0 9 9" aria-hidden="true">
+						<path class="on" d="M2 1h2v7H2zM5 1h2v7H5z" />
+						<path class="off" d="M2 1h2v7H2zM4 2h1v5H4zM5 3h1v3H5zM6 4h1v1H6z" />
+					</svg>
+				</button>
+				<section id="over" aria-labelledby="over-title" hidden>
+					<h1 id="over-title">Clouded over</h1>
+					<p id="score"></p>
+					<p id="best"></p>
+					<button id="again" type="button">Play again</button>
+					<button id="post" type="button">Post score</button>
+					<div id="fallback" hidden>
+						<label for="text">Nothing opened? Copy your post:</label>
+						<textarea id="text" rows="4" readonly></textarea>
+						<button id="copy" type="button">Copy text</button>
+					</div>
+				</section>
+			</div>
+		</main>
+		<p id="status" aria-live="polite"></p>
+		<script type="module" src="/src/main.ts"></script>
+	</body>
+</html>
