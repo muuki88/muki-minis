@@ -2,7 +2,7 @@
 	"name": "Random Meme Generator",
 	"short_name": "Memes",
 	"description": "Press the button, get a meme. Five tired characters, hundreds of bad captions, and a save button for the good ones.",
-	"categories": ["toys"],
+	"categories": ["entertainment"],
 	"background_color": "#1b1b1f",
 	"theme_color": "#ffd23f",
 	"icons": [{ "src": "/icon.png", "sizes": "512x512" }],

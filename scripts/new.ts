@@ -18,7 +18,7 @@ const files = {
 	'manifest.json': json({
 		name,
 		description: '',
-		categories: ['toys'],
+		categories: ['entertainment'],
 		background_color: '#ffffff',
 		theme_color: '#222222',
 		icons: [{ src: '/icon.png', sizes: '512x512' }],

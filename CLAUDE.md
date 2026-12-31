@@ -25,6 +25,26 @@ npm run publish:minis -- --dry-run # list what CI would publish
 
 `npm run publish:minis` without `--dry-run` writes public records to the live account.
 
+## Adding a mini
+
+The main job in this repository. A mini does one thing, works at once without setup or explanation,
+and fits a phone-sized frame. `minis/meme-generator` is the reference.
+
+1. `npm run new -- <mini>`, then build it in `src/`. Plain TypeScript, DOM and canvas unless the idea
+   needs a library. Give it a look of its own rather than copying the last mini's.
+2. Keep logic apart from DOM code, with a `src/*.test.ts` where there is logic worth testing. Add an
+   `e2e.ts` that uses the main interaction once.
+3. Fill in `manifest.json`: description (300 characters at most), colours, a `sizing` that suits the
+   content, and one category the store offers: games, entertainment, music, social, utilities,
+   education or productivity. It has to work down to `minWidth` × `minHeight`, by touch and by keyboard.
+4. Make `public/icon.png` (512×512): draw it as SVG or canvas and screenshot it with a throwaway
+   Playwright script outside the repository. Then `npm run cover -- <mini>`. Look at both pictures, and
+   take the cover again if random content came out badly.
+5. Run `npm run format`, `check`, `test`, `build` and `test:smoke`. Add a row to the table in README.md.
+6. Leave `autoPublish` alone unless the user asks to publish the mini.
+
+Artwork and text have to be original or freely licensed: a published mini is public.
+
 ## Architecture
 
 - `minis/<slug>/` is a Vite root of its own: `index.html`, `src/`, `public/`, plus `manifest.json`
