@@ -23,7 +23,7 @@ const files = {
 		theme_color: '#222222',
 		icons: [{ src: '/icon.png', sizes: '512x512' }],
 		screenshots: [{ src: '/cover.jpg', label: name }],
-		sizing: { width: 400, height: 600, minWidth: 280, minHeight: 360 }
+		sizing: { width: 400, height: 600, minWidth: 280, minHeight: 420 }
 	}),
 	'index.html': `<!doctype html>
 <html lang="en">

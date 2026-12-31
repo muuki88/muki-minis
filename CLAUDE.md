@@ -34,9 +34,16 @@ and fits a phone-sized frame. `minis/meme-generator` is the reference.
    needs a library. Give it a look of its own rather than copying the last mini's.
 2. Keep logic apart from DOM code, with a `src/*.test.ts` where there is logic worth testing. Add an
    `e2e.ts` that uses the main interaction once.
-3. Fill in `manifest.json`: description (300 characters at most), colours, a `sizing` that suits the
-   content, and one category the store offers: games, entertainment, music, social, utilities,
+3. Fill in `manifest.json`: description (300 characters at most), colours, one `sizing` from the table
+   below, and one category the store offers: games, entertainment, music, social, utilities,
    education or productivity. It has to work down to `minWidth` × `minHeight`, by touch and by keyboard.
+
+   | Shape     | `width` × `height` | `minWidth` × `minHeight` |
+   | --------- | ------------------ | ------------------------ |
+   | Portrait  | 400 × 600          | 280 × 420                |
+   | Square    | 480 × 480          | 280 × 280                |
+   | Landscape | 800 × 500          | 320 × 200                |
+
 4. Make `public/icon.png` (512×512): draw it as SVG or canvas and screenshot it with a throwaway
    Playwright script outside the repository. Then `npm run cover -- <mini>`. Look at both pictures, and
    take the cover again if random content came out badly.

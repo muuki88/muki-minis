@@ -61,9 +61,9 @@ test('the Sun rides on the Cloud until it is launched', () => {
 test('the Cloud stays inside the field', () => {
 	const game = newGame();
 	step(game, 0.1, { direction: 0, cloudX: -500 }, never);
-	assert.equal(game.cloudX, 16);
+	assert.equal(game.cloudX, 20);
 	step(game, 0.1, { direction: 0, cloudX: 500 }, never);
-	assert.equal(game.cloudX, FIELD.width - 16);
+	assert.equal(game.cloudX, FIELD.width - 20);
 });
 
 test('a Mist breaks at once for 10 points and turns the Sun back', () => {

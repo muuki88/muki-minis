@@ -1,15 +1,15 @@
 import { COLUMNS, LEVELS, bricksOf, isBreakable, type PlacedBrick } from './levels.ts';
 
 /** The sky the game is played in, in pixels of its own. */
-export const FIELD = { width: 180, height: 216 };
-export const CLOUD_Y = 200;
+export const FIELD = { width: 240, height: 216 };
+export const CLOUD_Y = 199;
 export const CLOUD_HEIGHT = 7;
 const SUN_RADIUS = 3;
 const MAX_LIVES = 5;
 
-const BRICK = { width: FIELD.width / COLUMNS, height: 9, top: 12 };
-const SPEED = 100; // Pixels a second, before a Level's own speed.
-const CLOUD_SPEED = 210;
+const BRICK = { width: FIELD.width / COLUMNS, height: 10, top: 20 };
+const SPEED = 106; // Pixels a second, before a Level's own speed.
+const CLOUD_SPEED = 270;
 export const EFFECT_SECONDS = 12;
 const STUCK_SECONDS = 5;
 const DROP_CHANCE = 1 / 8;
@@ -93,7 +93,7 @@ export function launch(game: Game, random = Math.random): GameEvent[] {
 export const clearBonus = ({ levelIndex }: Pick<Game, 'levelIndex'>) => 100 * (levelIndex + 1);
 export const comboOf = ({ bricksSinceCloud }: Pick<Game, 'bricksSinceCloud'>) =>
 	Math.min(4, 1 + Math.floor(bricksSinceCloud / 5));
-export const cloudWidth = ({ wideFor }: Pick<Game, 'wideFor'>) => (wideFor > 0 ? 50 : 32);
+export const cloudWidth = ({ wideFor }: Pick<Game, 'wideFor'>) => (wideFor > 0 ? 62 : 40);
 
 export function speedOf(game: Game): number {
 	const loop = Math.min(1.75, 1.15 ** game.loop);

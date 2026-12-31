@@ -10,7 +10,7 @@
 	<body>
 		<main>
 			<div id="stage">
-				<canvas width="180" height="240" role="img" aria-label="Sky Bricks"></canvas>
+				<canvas width="240" height="240" role="img" aria-label="Sky Bricks"></canvas>
 				<button id="mute" class="tool" type="button" aria-label="Mute" aria-pressed="false">
 					<svg viewBox="0 0 9 9" aria-hidden="true">
 						<path d="M0 3h2v3H0zM2 2h1v5H2zM3 1h1v7H3z" />
@@ -28,11 +28,13 @@
 					<h1 id="over-title">Clouded over</h1>
 					<p id="score"></p>
 					<p id="best"></p>
-					<button id="again" type="button">Play again</button>
-					<button id="post" type="button">Post score</button>
+					<div id="choices">
+						<button id="again" type="button">Play again</button>
+						<button id="post" type="button">Post score</button>
+					</div>
 					<div id="fallback" hidden>
 						<label for="text">Nothing opened? Copy your post:</label>
-						<textarea id="text" rows="4" readonly></textarea>
+						<textarea id="text" rows="3" readonly></textarea>
 						<button id="copy" type="button">Copy text</button>
 					</div>
 				</section>

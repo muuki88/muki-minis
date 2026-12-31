@@ -27,8 +27,8 @@ main {
 }
 #stage {
 	position: relative;
-	width: min(100cqw, 75cqh);
-	aspect-ratio: 3 / 4;
+	width: min(100cqw, 100cqh);
+	aspect-ratio: 1;
 	container-type: size;
 }
 canvas {
@@ -65,7 +65,7 @@ textarea:focus-visible {
 	position: absolute;
 	top: 0;
 	right: 0;
-	width: calc(100% * 24 / 180);
+	width: calc(100% * 28 / 240);
 	height: 10%;
 	padding: 0;
 	display: grid;
@@ -80,7 +80,7 @@ textarea:focus-visible {
 	color: #cdd6f4;
 }
 #mute {
-	right: calc(100% * 24 / 180);
+	right: calc(100% * 28 / 240);
 }
 .tool svg {
 	width: 38%;
@@ -99,10 +99,10 @@ textarea:focus-visible {
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	gap: 2.2cqh;
-	padding: 4cqw;
+	gap: 1.8cqh;
+	padding: 2cqw 4cqw;
 	background: rgb(17 17 27 / 0.82);
-	font-size: max(12px, 4cqw);
+	font-size: max(12px, 3.6cqw);
 	text-align: center;
 }
 #over h1,
@@ -123,12 +123,18 @@ textarea:focus-visible {
 	color: #a6adc8;
 }
 #over button {
-	width: min(100%, 15em);
+	flex: 1;
 	min-height: 40px;
 	background: #f9e2af;
 	color: #11111b;
 	font-weight: 700;
 	box-shadow: 0 4px 0 #fab387;
+}
+#choices {
+	display: flex;
+	gap: 0.8em;
+	width: min(100%, 22em);
+	margin-bottom: 4px;
 }
 #over #post {
 	background: #89dceb;
@@ -160,6 +166,7 @@ textarea:focus-visible {
 	-webkit-user-select: text;
 }
 #over #copy {
+	width: min(100%, 11em);
 	min-height: 34px;
 	background: #45475a;
 	color: #cdd6f4;

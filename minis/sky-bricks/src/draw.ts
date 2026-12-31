@@ -86,15 +86,15 @@ function writeCentred(ctx: Ctx, text: string, y: number, color: string) {
 
 function drawHud(ctx: Ctx, game: Game, view: View) {
 	rect(ctx, MOCHA.crust, 0, 0, FIELD.width, HUD_HEIGHT);
-	write(ctx, String(game.score).padStart(6, '0'), 5, 5, MOCHA.text);
+	write(ctx, String(game.score).padStart(6, '0'), 6, 5, MOCHA.text);
 	const combo = comboOf(game);
-	if (combo > 1) write(ctx, `X${combo}`, 45, 5, MOCHA.peach);
-	write(ctx, `BEST ${Math.max(view.best, game.score)}`, 5, 14, MOCHA.overlay);
+	if (combo > 1) write(ctx, `X${combo}`, 48, 5, MOCHA.peach);
+	write(ctx, `BEST ${Math.max(view.best, game.score)}`, 6, 14, MOCHA.overlay);
 	for (let life = 0; life < game.lives; life++) {
-		rect(ctx, MOCHA.yellow, 82 + life * 8, 5, 3, 5);
-		rect(ctx, MOCHA.yellow, 81 + life * 8, 6, 5, 3);
+		rect(ctx, MOCHA.yellow, 106 + life * 8, 5, 3, 5);
+		rect(ctx, MOCHA.yellow, 105 + life * 8, 6, 5, 3);
 	}
-	write(ctx, `L${game.loop * LEVELS.length + game.levelIndex + 1}`, 81, 14, MOCHA.subtext);
+	write(ctx, `L${game.loop * LEVELS.length + game.levelIndex + 1}`, 105, 14, MOCHA.subtext);
 }
 
 const STARS = Array.from({ length: 34 }, (_, i) => ({
@@ -133,40 +133,41 @@ function drawBrick(ctx: Ctx, brick: PlacedBrick, levelIndex: number) {
 	if (brick.kind === 'mist') {
 		// A soft puff, with two bumps on top.
 		const color = mistColor(levelIndex, brick.row);
-		rect(ctx, mix(color, MOCHA.base, 0.35), x + 1, y + 2, 15, 6);
-		rect(ctx, color, x, y + 3, 17, 3);
-		rect(ctx, color, x + 1, y + 2, 15, 5);
-		rect(ctx, color, x + 2, y + 1, 6, 1);
-		rect(ctx, color, x + 9, y + 1, 5, 1);
-		rect(ctx, color, x + 3, y, 4, 1);
-		rect(ctx, mix(color, MOCHA.rosewater, 0.55), x + 3, y + 1, 4, 1);
-		rect(ctx, mix(color, MOCHA.rosewater, 0.55), x + 2, y + 3, 2, 1);
+		const light = mix(color, MOCHA.rosewater, 0.55);
+		rect(ctx, mix(color, MOCHA.base, 0.35), x + 1, y + 3, 17, 6);
+		rect(ctx, color, x, y + 3, 19, 4);
+		rect(ctx, color, x + 1, y + 2, 17, 6);
+		rect(ctx, color, x + 2, y + 1, 7, 1);
+		rect(ctx, color, x + 11, y + 1, 5, 1);
+		rect(ctx, color, x + 3, y, 5, 1);
+		rect(ctx, light, x + 3, y + 1, 5, 1);
+		rect(ctx, light, x + 2, y + 3, 2, 1);
 	} else if (brick.kind === 'storm') {
 		// A hard-edged slab with a bolt in it, split down the middle once it has been hit.
 		const cracked = brick.hits === 1;
 		const color = mix(MOCHA.overlay, MOCHA.lavender, cracked ? 0 : 0.25);
-		rect(ctx, mix(color, MOCHA.crust, 0.5), x, y, 17, 8);
-		rect(ctx, color, x, y, 16, 7);
-		rect(ctx, mix(color, MOCHA.rosewater, 0.35), x, y, 16, 1);
+		rect(ctx, mix(color, MOCHA.crust, 0.5), x, y, 19, 9);
+		rect(ctx, color, x, y, 18, 8);
+		rect(ctx, mix(color, MOCHA.rosewater, 0.35), x, y, 18, 1);
 		if (cracked) {
-			for (let i = 0; i < 8; i++) rect(ctx, MOCHA.crust, x + 7 + (i % 3), y + i, 2, 1);
-			rect(ctx, MOCHA.crust, x + 3, y + 4, 4, 1);
-			rect(ctx, MOCHA.crust, x + 10, y + 2, 4, 1);
+			for (let i = 0; i < 9; i++) rect(ctx, MOCHA.crust, x + 8 + (i % 3), y + i, 2, 1);
+			rect(ctx, MOCHA.crust, x + 3, y + 5, 5, 1);
+			rect(ctx, MOCHA.crust, x + 11, y + 3, 4, 1);
 		} else {
-			rect(ctx, MOCHA.yellow, x + 8, y + 1, 2, 2);
-			rect(ctx, MOCHA.yellow, x + 6, y + 3, 4, 1);
-			rect(ctx, MOCHA.yellow, x + 7, y + 4, 2, 2);
+			rect(ctx, MOCHA.yellow, x + 9, y + 1, 2, 2);
+			rect(ctx, MOCHA.yellow, x + 7, y + 3, 4, 2);
+			rect(ctx, MOCHA.yellow, x + 7, y + 5, 2, 2);
 		}
 	} else {
 		// Two solar panels on a body.
-		for (const panel of [x, x + 11]) {
-			rect(ctx, MOCHA.blue, panel, y + 1, 6, 6);
-			rect(ctx, MOCHA.crust, panel + 2, y + 1, 1, 6);
-			rect(ctx, MOCHA.crust, panel, y + 4, 6, 1);
+		for (const panel of [x, x + 12]) {
+			rect(ctx, MOCHA.blue, panel, y + 1, 7, 7);
+			rect(ctx, MOCHA.crust, panel + 3, y + 1, 1, 7);
+			rect(ctx, MOCHA.crust, panel, y + 4, 7, 1);
 		}
-		rect(ctx, MOCHA.text, x + 6, y, 5, 8);
-		rect(ctx, MOCHA.overlay, x + 6, y + 6, 5, 2);
-		rect(ctx, MOCHA.red, x + 8, y + 2, 1, 2);
+		rect(ctx, MOCHA.text, x + 7, y, 5, 9);
+		rect(ctx, MOCHA.overlay, x + 7, y + 7, 5, 2);
+		rect(ctx, MOCHA.red, x + 9, y + 2, 1, 3);
 	}
 }
 
@@ -219,10 +220,10 @@ function drawPowerUp(ctx: Ctx, { kind, x, y }: NonNullable<Game['powerUp']>, tim
 }
 
 function drawTitle(ctx: Ctx) {
-	const cell = 4;
+	const cell = 5;
 	for (const [text, y] of [
-		['SKY', 88],
-		['BRICKS', 114]
+		['SKY', 98],
+		['BRICKS', 130]
 	] as const) {
 		const left = Math.round((FIELD.width - textWidth(text, cell)) / 2);
 		eachPixel(text, (dx, dy, letter) => {
@@ -241,13 +242,13 @@ function drawMessage(ctx: Ctx, game: Game, { paused, title, time }: View) {
 		ctx.globalAlpha = 0.7;
 		rect(ctx, MOCHA.crust, 0, 0, FIELD.width, FIELD.height);
 		ctx.globalAlpha = 1;
-		writeCentred(ctx, 'PAUSED', 104, MOCHA.text);
-		writeCentred(ctx, 'TAP OR PRESS SPACE', 120, MOCHA.subtext);
+		writeCentred(ctx, 'PAUSED', 122, MOCHA.text);
+		writeCentred(ctx, 'TAP OR PRESS SPACE', 138, MOCHA.subtext);
 	} else if (game.phase === 'cleared') {
-		writeCentred(ctx, 'BLUE SKY', 114, MOCHA.yellow);
-		writeCentred(ctx, `+${clearBonus(game)}`, 128, MOCHA.text);
+		writeCentred(ctx, 'BLUE SKY', 124, MOCHA.yellow);
+		writeCentred(ctx, `+${clearBonus(game)}`, 138, MOCHA.text);
 	} else if (game.phase === 'ready') {
-		if (!title) writeCentred(ctx, LEVELS[game.levelIndex]!.name.toUpperCase(), 122, MOCHA.yellow);
-		if (blink) writeCentred(ctx, 'TAP OR PRESS SPACE', title ? 160 : 138, MOCHA.text);
+		if (!title) writeCentred(ctx, LEVELS[game.levelIndex]!.name.toUpperCase(), 128, MOCHA.yellow);
+		if (blink) writeCentred(ctx, 'TAP OR PRESS SPACE', title ? 174 : 144, MOCHA.text);
 	}
 }

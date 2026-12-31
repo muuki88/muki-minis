@@ -1,4 +1,4 @@
-export const COLUMNS = 10;
+export const COLUMNS = 12;
 const MAX_ROWS = 10;
 
 export type BrickKind = 'mist' | 'storm' | 'satellite';
@@ -19,49 +19,114 @@ export const LEVELS: Level[] = [
 	{
 		name: 'Ground Fog',
 		speed: 0.9,
-		rows: ['..........', 'mmm....mmm', 'mmmmmmmmmm', '..mmmmmm..', 'mmmm..mmmm']
+		// prettier-ignore
+		rows: [
+			'............',
+			'mmm......mmm',
+			'mmmmmmmmmmmm',
+			'..mmmmmmmm..',
+			'mmmmm..mmmmm',
+			'..mmm..mmm..'
+		]
 	},
 	{
 		name: 'Troposphere',
 		speed: 0.95,
-		rows: ['...mmm....', '..mmmmm...', '.msssssmm.', '..........', '.m..m..m..', '..m..m..m.']
+		// prettier-ignore
+		rows: [
+			'....mmmm....',
+			'..mmmmmmmm..',
+			'.mmmmmmmmmm.',
+			'.ssssssssss.',
+			'............',
+			'..m..m..m..m',
+			'.m..m..m..m.'
+		]
 	},
 	{
 		name: 'Cloud Tops',
 		speed: 1,
-		rows: ['.m......m.', 'mmm....mmm', 'msmm..mmsm', '.mmmmmmmm.', '...mssm...', '....mm....']
+		// prettier-ignore
+		rows: [
+			'.mm......mm.',
+			'mmmm....mmmm',
+			'mssm....mssm',
+			'mmmmmmmmmmmm',
+			'..mmmssmmm..',
+			'....mmmm....',
+			'.....mm.....'
+		]
 	},
 	{
 		name: 'Stratosphere',
 		speed: 1.03,
-		rows: ['mmmmmmmm..', '..........', '..ssssssss', '..........', 'mmmmmmmm..', '.....o..o.']
+		// prettier-ignore
+		rows: [
+			'mmmmmmmmmm..',
+			'............',
+			'..ssssssssss',
+			'............',
+			'mmmmmmmmmm..',
+			'............',
+			'..mmmmmmmmmm',
+			'...o....o...'
+		]
 	},
 	{
 		name: 'Ozone',
 		speed: 1.06,
-		rows: ['..mmmmmm..', '.mm....mm.', 'ss..mm..ss', 'ss..mm..ss', '.mm....mm.', '..mo..om..']
+		// prettier-ignore
+		rows: [
+			'...mmmmmm...',
+			'.mmm....mmm.',
+			'mss..mm..ssm',
+			'mss.mmmm.ssm',
+			'mss..mm..ssm',
+			'.mmm....mmm.',
+			'...mmoomm...'
+		]
 	},
 	{
 		name: 'Mesosphere',
 		speed: 1.1,
-		rows: ['m........s', '.mm.....s.', '..smm..m..', '...smmm...', '.o..sm..o.', 'mm.....mmm']
+		// prettier-ignore
+		rows: [
+			'mm........ss',
+			'.mmm....ss..',
+			'..mmmm.mm...',
+			'...ssmmm....',
+			'.o..smmm..o.',
+			'......mmmm..',
+			'mmm....mmmmm'
+		]
 	},
 	{
 		name: 'Thermosphere',
 		speed: 1.13,
-		rows: ['s.m.s.m.s.', 'smmmsmmms.', '.s.m.s.m.s', '..........', 'o..mmmm..o', '..mssssm..']
+		// prettier-ignore
+		rows: [
+			's..m..s..m..',
+			'sm.mm.sm.mm.',
+			'.sm.mm.sm.mm',
+			'..s..m..s..m',
+			'............',
+			'o.mmmmmmmm.o',
+			'..mssssssm..'
+		]
 	},
 	{
 		name: 'Exosphere',
 		speed: 1.16,
+		// prettier-ignore
 		rows: [
-			'm..s..s..m',
-			'..o.mm.o..',
-			's..mssm..s',
-			's..mssm..s',
-			'..o.mm.o..',
-			'm..s..s..m',
-			'.m......m.'
+			'm...s..s...m',
+			'..o..mm..o..',
+			'.s..mssm..s.',
+			's..mssssm..s',
+			's..mssssm..s',
+			'.s..mssm..s.',
+			'..o..mm..o..',
+			'm...s..s...m'
 		]
 	}
 ];

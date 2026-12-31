@@ -8,5 +8,5 @@
 	"screenshots": [
 		{ "src": "/cover.jpg", "label": "The first level, a sun resting on a cloud below rows of mist" }
 	],
-	"sizing": { "width": 360, "height": 480, "minWidth": 240, "minHeight": 320 }
+	"sizing": { "width": 480, "height": 480, "minWidth": 280, "minHeight": 280 }
 }
