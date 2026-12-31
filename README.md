@@ -36,7 +36,7 @@ runs on a port of its own (5601 and up) with live reload and the security header
 minis/my-mini/
   index.html       start page
   manifest.json    name, description, pictures and size, as the store shows them
-  publish.json     record key; keep it, it is the mini's address
+  publish.json     record key, the mini's address when CI publishes it
   public/          icon.png, cover.jpg, anything served as it is
   src/             TypeScript, CSS
   e2e.ts           optional: export default async (page) => { … }, run by the smoke test
@@ -46,17 +46,47 @@ A tile has no network: everything it uses has to be in its folder. It cannot ope
 storage may be cleared when it closes. Inline scripts, downloads and dialogs work. Limits: 10 MiB a
 file, 25 MiB and 256 files in all. Everything in a published mini is public.
 
-## Publish
+## Publish by hand
 
-A push to `main` runs the checks and then publishes the minis that changed. Publishing is off until
-the GitHub repository has both of these (Settings > Secrets and variables > Actions):
+Works with any account server, such as eurosky.social: you sign in on the server's own page and need
+no app password.
+
+First time:
+
+1. Run `npm install` (once), then `npm run build`. The mini is now in `dist/my-mini`.
+2. Open [apps.atmo.tools/new](https://apps.atmo.tools/new) and sign in with your full handle, for
+   example `you.eurosky.social`.
+3. Press **Choose folder** and pick `dist/my-mini`: the folder in `dist`, not the one in `minis`.
+   Name, description, pictures and size are filled in from its manifest.
+4. Press **Run** to try it, then **Publish**.
+
+Update:
+
+1. Run `npm run build` again.
+2. Open the mini's page on apps.atmo.tools while signed in and press **Edit**. Do not use `/new`
+   again: that makes a second entry.
+3. Choose `dist/my-mini` again and press **Save**. The address stays, so installs keep working.
+
+An edit replaces the files, but the form keeps the name, description, category and size it had. If you
+changed those in `manifest.json`, change them in the form too.
+
+Without a local build, download the `dist` artifact from a green run under
+[Actions](https://github.com/muuki88/muki-minis/actions), unzip it, and choose the mini's folder in it.
+
+## Publish from CI (optional)
+
+Needs an account with an app password. A push to `main` then runs the checks and publishes the minis
+that changed. It is off until the GitHub repository has both of these (Settings > Secrets and
+variables > Actions):
 
 - Variable `ATPROTO_IDENTIFIER`: handle or DID of the account
-- Secret `ATPROTO_APP_PASSWORD`: an app password, not the main one
+- Secret `ATPROTO_APP_PASSWORD`: an app password, never the main one
 
-An update keeps the mini's address and creation date, so installs keep working. Removing a folder
-here does not delete a published mini; do that on its page at apps.atmo.tools.
+CI writes to the record key in the mini's `publish.json`. For a mini first published by hand, put the
+last part of its address (`apps.atmo.tools/app/<did>/<key>`) there before turning this on, or CI makes
+a second entry.
 
-To publish from your machine, copy `.env.example` to `.env`, fill it in, then run
-`npm run build && npm run publish:minis`. Or drop `dist/my-mini` on
-[apps.atmo.tools/new](https://apps.atmo.tools/new), which makes a separate entry with a new address.
+To do the same from your machine, copy `.env.example` to `.env`, fill it in, then run
+`npm run build && npm run publish:minis`.
+
+Removing a folder here does not delete a published mini; do that on its page at apps.atmo.tools.
